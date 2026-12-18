@@ -44,7 +44,7 @@ Hotel/
 
 1. Install a JDK and MySQL, and add the MySQL Connector/J driver to the project classpath.
 2. Create a MySQL database named `hotelmanagementsystem` with the tables the screens query (including `login`, `customer`, `room`, `employee`, `manager`, `department` and `driver`). No SQL schema file is included in this repository, so the tables need to be created to match the queries in the source.
-3. Set your own database username and password in `src/hotelmanagementsystem/conn.java`. The credentials currently in that file are hard-coded for local development — change them, and do not reuse them anywhere real.
+3. Set your database connection through environment variables — `DB_URL`, `DB_USER` and `DB_PASSWORD` (see `src/hotelmanagementsystem/conn.java`). No credentials are stored in the source code.
 4. Open the project in NetBeans and run it, or compile and run the entry class from the command line with the MySQL driver on the classpath:
 
 ```bash
