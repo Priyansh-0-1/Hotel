@@ -79,11 +79,14 @@ public class Login extends JFrame implements ActionListener{
         try{
             conn c1 = new conn();
             String u = t1.getText();
-            String v = t2.getText();
-            
-            String q = "select * from login where username='"+u+"' and password='"+v+"'";
-            
-            ResultSet rs = c1.s.executeQuery(q); 
+            String v = new String(t2.getPassword());
+
+            String q = "select * from login where username=? and password=?";
+            PreparedStatement ps = c1.c.prepareStatement(q);
+            ps.setString(1, u);
+            ps.setString(2, v);
+
+            ResultSet rs = ps.executeQuery();
             if(rs.next()){ 
                 new Dashboard().setVisible(true);
                 setVisible(false);
